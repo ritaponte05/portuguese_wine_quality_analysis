@@ -1,4 +1,4 @@
-# portuguese_wine_quality_analysis
+# Portuguese Wine Quality Analysis
 Exploratory data analysis of Portuguese Vinho Verde wines, investigating the relationship between physicochemical properties and sensory quality.
 
 # Project Overview
