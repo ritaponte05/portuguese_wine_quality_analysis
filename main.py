@@ -1,10 +1,14 @@
 import pandas as pd 
-import matplotlib as plt
+import numpy as np
+import matplotlib.pyplot as plt
 import seaborn as sbs
+import sys; print(sys.executable)
 
 # read de CSV file
 red = pd.read_csv('data/winequality-red.csv', sep = ';')
 white = pd.read_csv('data/winequality-white.csv', sep = ';')
+
+# plot preparation
 
 # data characterization
 def characteristics():
@@ -19,23 +23,34 @@ def characteristics():
     print('Number of missing values in white wine samples: ', white.isnull().sum().sum())
     print()
 
-    print(f'Red wine lowest rating: {red.quality.min()}\n Red wine highest rating: {red.quality.max()}' )
-    print(f'White wine lowest rating: {white.quality.min()}\n White wine highest rating: {white.quality.max()}' )
+    print(f'Red wine lowest rating: {red.quality.min()}\nRed wine highest rating: {red.quality.max()}' )
+    print()
+
+    print(f'White wine lowest rating: {white.quality.min()}\nWhite wine highest rating: {white.quality.max()}' )
+
+
+# data aggregation
+def aggregate(df, data, key):
+    pass
 
 # data visualisation
 def histogram():
     pass
 
-# separating wine ratings into diferent groups (there are only values between 3 and 8)
-'''
-bins = [3, 4, 5, 6, 7, 8]
-group_names = ['three', 'four', 'five', 'six', 'seven', 'eight']
+def scatter(x, y, title, xlabel, ylabel):
+    fig, ax = plt.subplots()
+    ax.scatter(x, y)
 
-rquality_categories = pd.cut(red.quality, bins, labels = group_names)
+    plt.title(title)
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
 
-'''
+    return plt.show()
+
 def main():
-    pass
+    characteristics()
+    scatter(red['residual sugar'], red['quality'], 'Residual sugar vs Rating',
+    'Residual sugar content', 'Quality (1 to 10)')
 
 main()
 
